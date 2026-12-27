@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" agent="Odisha-Skill-Handbook" version="24.7.0">
+  <diagram id="three-tier-aws" name="Three-Tier Multi-AZ Architecture (us-east-1)">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cloud" value="AWS Cloud (Region: us-east-1 | Prod)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;fontColor=#232F3E;verticalAlign=top;align=left;spacingLeft=35;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="1140" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="Amazon VPC (10.10.0.0/16 | VPC Flow Logs ON)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#8C4FFF;fillColor=none;fontColor=#232F3E;verticalAlign=top;align=left;spacingLeft=35;spacingTop=5;" vertex="1" parent="cloud">
+          <mxGeometry x="40" y="130" width="1060" height="660" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" value="Internet Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" vertex="1" parent="vpc">
+          <mxGeometry x="20" y="110" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="az1" value="Availability Zone: us-east-1a" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=1;fontColor=#147EBA;fontSize=11;align=left;spacingLeft=10;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
+          <mxGeometry x="120" y="40" width="440" height="590" as="geometry" />
+        </mxCell>
+        <mxCell id="pub1" value="Public Subnet (10.10.1.0/24)" style="fillColor=#E6F6E6;strokeColor=#248814;verticalAlign=top;fontStyle=1;fontColor=#248814;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="az1">
+          <mxGeometry x="20" y="40" width="400" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="nat1" value="NAT Gateway (AZ-a)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" vertex="1" parent="pub1">
+          <mxGeometry x="290" y="40" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="privapp1" value="Private App Subnet (10.10.11.0/24 | App-SG: TCP 8080 from ALB-SG)" style="fillColor=#E6F2FA;strokeColor=#147EBA;verticalAlign=top;fontStyle=1;fontColor=#147EBA;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="az1">
+          <mxGeometry x="20" y="210" width="400" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2_1" value="Amazon EC2 (ASG Instance)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="privapp1">
+          <mxGeometry x="170" y="45" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="privdb1" value="Private DB Subnet (10.10.21.0/24 | DB-SG: TCP 5432 from App-SG)" style="fillColor=#E6F2FA;strokeColor=#147EBA;verticalAlign=top;fontStyle=1;fontColor=#147EBA;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="az1">
+          <mxGeometry x="20" y="390" width="400" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="rds1" value="Amazon RDS Primary (PostgreSQL Multi-AZ)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="privdb1">
+          <mxGeometry x="170" y="45" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="az2" value="Availability Zone: us-east-1b" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=1;fontColor=#147EBA;fontSize=11;align=left;spacingLeft=10;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
+          <mxGeometry x="590" y="40" width="440" height="590" as="geometry" />
+        </mxCell>
+        <mxCell id="pub2" value="Public Subnet (10.10.2.0/24)" style="fillColor=#E6F6E6;strokeColor=#248814;verticalAlign=top;fontStyle=1;fontColor=#248814;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="az2">
+          <mxGeometry x="20" y="40" width="400" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="privapp2" value="Private App Subnet (10.10.12.0/24 | App-SG: TCP 8080 from ALB-SG)" style="fillColor=#E6F2FA;strokeColor=#147EBA;verticalAlign=top;fontStyle=1;fontColor=#147EBA;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="az2">
+          <mxGeometry x="20" y="210" width="400" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2_2" value="Amazon EC2 (ASG Instance)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="privapp2">
+          <mxGeometry x="170" y="45" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="privdb2" value="Private DB Subnet (10.10.22.0/24 | DB-SG)" style="fillColor=#E6F2FA;strokeColor=#147EBA;verticalAlign=top;fontStyle=1;fontColor=#147EBA;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="az2">
+          <mxGeometry x="20" y="390" width="400" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="rds2" value="Amazon RDS Standby (Synchronous)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="privdb2">
+          <mxGeometry x="170" y="45" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" value="Application Load Balancer (ALB-SG: Inbound 443/80)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;" vertex="1" parent="vpc">
+          <mxGeometry x="548" y="100" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3 (Static Assets OAC + ALB Logs)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="cloud">
+          <mxGeometry x="960" y="40" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cf" value="Amazon CloudFront + AWS WAF" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;" vertex="1" parent="cloud">
+          <mxGeometry x="490" y="40" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r53" value="Amazon Route 53" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" vertex="1" parent="1">
+          <mxGeometry x="70" y="190" width="54" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTPS 443" style="endArrow=classic;html=1;" edge="1" parent="1" source="r53" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="HTTPS/HTTP" style="endArrow=classic;html=1;" edge="1" parent="vpc" source="igw" target="alb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="HTTP 8080" style="endArrow=classic;html=1;" edge="1" parent="vpc" source="alb" target="ec2_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="HTTP 8080" style="endArrow=classic;html=1;" edge="1" parent="vpc" source="alb" target="ec2_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="TCP 5432" style="endArrow=classic;html=1;" edge="1" parent="vpc" source="ec2_1" target="rds1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Sync Replication" style="endArrow=classic;dashed=1;html=1;" edge="1" parent="vpc" source="rds1" target="rds2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="OAC SigV4" style="endArrow=classic;html=1;" edge="1" parent="cloud" source="cf" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

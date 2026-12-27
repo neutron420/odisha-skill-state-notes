@@ -1,0 +1,40 @@
+# Secrets, Private Keys, and Credentials (NEVER commit to GitHub!)
+*.pem
+*.ppk
+*.key
+*.crt
+*.p12
+*.pfx
+.env
+.env.*
+credentials
+credentials.csv
+*accessKeys*
+config.ini
+
+# Terraform / IaC Local State & Cache
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# AWS CDK
+cdk.out/
+.cdk.staging/
+
+# Extracted Competition Zip Archives & Binaries
+*.zip
+*.tar.gz
+DataProcessingAPP
+DataExtractionAPP
+stub1/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
